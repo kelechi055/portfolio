@@ -1,5 +1,53 @@
 
 
+document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('contact-dialog');
+    const form = document.querySelector('[data-contact-form]');
+    if (!dialog || !form) return;
+
+    const status = form.querySelector('[data-contact-status]');
+    const submit = form.querySelector('[type="submit"]');
+    const endpoint = (form.getAttribute('action') || '').trim();
+    const connected = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+    submit.disabled = !connected;
+    const verificationNote = 'You’ll complete verification on Formspree before your message is sent.';
+    if (connected) status.textContent = verificationNote;
+
+    document.querySelectorAll('[data-contact-open]').forEach(link => {
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            dialog.showModal();
+        });
+    });
+    dialog.querySelector('[data-contact-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        const bounds = dialog.getBoundingClientRect();
+        if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+    });
+
+    form.addEventListener('submit', event => {
+        if (!connected || submit.disabled || !form.reportValidity()) {
+            event.preventDefault();
+            return;
+        }
+        // A native POST lets Formspree display its hosted CAPTCHA challenge.
+        submit.disabled = true;
+        submit.textContent = 'Continuing…';
+        status.textContent = 'Opening verification…';
+    });
+
+    window.addEventListener('pageshow', event => {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (event.persisted || navigation?.type === 'back_forward') {
+            dialog.close();
+            form.reset();
+        }
+        submit.disabled = !connected;
+        submit.textContent = 'Send message ↗';
+        if (connected) status.textContent = verificationNote;
+    });
+});
+
 window.addEventListener('load', function () {
     const loader = document.querySelector('.loader');
     if (!loader) {
