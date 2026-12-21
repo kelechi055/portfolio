@@ -116,7 +116,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "mit scratch"
       ],
       answer:
-        "Kelechi's interest in technology started when he took apart a Nintendo DS to understand how it worked. He later created games with MIT Scratch and Roblox, took AP Computer Science, and eventually chose to major in Computer Science.",
+        "Games were the starting point: he wanted to understand what happened between pressing a button and seeing a character move. He explored that curiosity by taking apart his DS and making games in Scratch and Roblox. AP Computer Science helped connect those early experiments to studying software more formally.",
       relatedQuestions: [
         "What are his strongest skills?",
         "Which project best represents his skills?",
@@ -267,7 +267,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "where has he interned"
       ],
       answer:
-        "Kelechi has completed two software engineering internships at Arm, multiple application and software development internships with CyberVillage Networkers, and a software engineering internship at OpenQQuantify. He also participated in NASA L'SPACE NPWEE as an AI/ML Engineer. Together, those experiences span cloud and Linux automation, performance engineering, web and mobile-facing development, accessibility, and AI or robotics product interfaces.",
+        "His internships cover two sides of software engineering: product interfaces at CyberVillage and OpenQQuantify, and cloud/Linux automation across two summers at Arm. He is currently back at CyberVillage modernizing its corporate website, a role he started in October 2026. For systems work, ask about Arm; for design-to-implementation and accessibility, ask about CyberVillage.",
       relatedQuestions: [
         "What did Kelechi do at Arm?",
         "What did he do at CyberVillage?",
@@ -296,7 +296,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "has he worked with cmmc"
       ],
       answer:
-        "Across multiple internships with CyberVillage Networkers, Kelechi worked on frontend, web, and mobile-related development as well as Figma prototypes. He contributed accessibility improvements, tested interfaces against WCAG and ADA considerations with NVDA and VoiceOver, and worked with CMMC cybersecurity requirements across HTML, CSS, JavaServer Pages, ASP, and related web environments.",
+        "The constraint in his current CyberVillage role is keeping the existing application working while redesigning its website. He handles Figma prototypes and frontend implementation around an Active Server Pages backend, Microsoft IIS hosting, and Apache Subversion version control. His earlier internships there also included accessibility testing with NVDA and VoiceOver, so the experience extends beyond visual design.",
       relatedQuestions: [
         "Does he have accessibility experience?",
         "Does he have frontend experience?",
@@ -535,7 +535,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "server side experience"
       ],
       answer:
-        "Yes—Kelechi has backend experience with Python, FastAPI, SQLAlchemy, PostgreSQL, Node.js, Express, REST APIs, Firebase, and DynamoDB. BudgetMaxxing uses a FastAPI and SQLAlchemy backend, while StatTrack exposes Express endpoints for reading and writing game data. His Python automation and engineering tooling at Arm add professional backend and systems depth beyond project work.",
+        "Yes. RIVR is a useful example: his Django work handles persisted chip balances, permissions, background jobs, and concurrent requests against PostgreSQL. BudgetMaxxing adds FastAPI and SQLAlchemy experience, while StatTrack uses Express APIs. His Arm internships also involved Python engineering tools for cloud and Linux workflows.",
       relatedQuestions: [
         "What backend projects has he built?",
         "Tell me about BudgetMaxxing",
@@ -836,7 +836,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "best proj"
       ],
       answer:
-        "A strong starting set is Bucket, a first-place personalized experience curator; GameStock, a second-place market and news dashboard; HuzzHub, a hackathon-winning Gemini app; and BudgetMaxxing, a Python and FastAPI budgeting platform. Together they show product thinking, frontend execution, backend APIs, AI integration, and the ability to ship under time constraints.",
+        "Start with Bucket for a shipped product with hackathon recognition, then RIVR for full-stack depth and handling shared application state. GameStock adds another award-winning web project. If you are evaluating Python API work specifically, look at BudgetMaxxing as well. I can explain his contributions or the stack behind each.",
       relatedQuestions: [
         "Tell me about Bucket",
         "Which projects won hackathons?",
@@ -906,7 +906,7 @@ window.KELECHI_ASSISTANT_DATA = {
         "show me backend projects"
       ],
       answer:
-        "BudgetMaxxing is Kelechi's clearest Python backend project, using FastAPI, SQLAlchemy, and PostgreSQL for budgeting data and integrations. StatTrack uses Node.js and Express REST endpoints to read and write NBA game data, while Daily Dose uses AWS DynamoDB as part of a full-stack wellness app. These complement his professional Python automation and infrastructure tooling at Arm.",
+        "Look at RIVR for state consistency: he used database transactions, row locking, and retry-safe updates so requests cannot debit or reward the same chips twice. Its moderation tools also enforce permissions on the server. For other backend examples, BudgetMaxxing uses FastAPI/SQLAlchemy and StatTrack uses Node.js/Express. Those give you different examples to ask him about in an interview.",
       relatedQuestions: [
         "Tell me about BudgetMaxxing",
         "Tell me about StatTrack",
@@ -1026,6 +1026,19 @@ window.KELECHI_ASSISTANT_DATA = {
           label: "Devpost",
           href: "https://devpost.com/software/bucket-3hzwcf"
         }
+      ]
+    },
+    {
+      id: "rivr",
+      category: "projects",
+      keywords: ["rivr", "texas holdem", "holdem", "poker", "django", "redis"],
+      phrases: ["tell me about rivr", "what is rivr", "what did he build for rivr", "texas holdem project", "multiplayer poker project"],
+      answer:
+        "His RIVR work goes beyond the card-game interface. He implemented buy-ins, chip persistence, player statistics, hints, AFK handling, table cleanup, moderation, rewarded ads, and themes. The engineering detail worth asking about is how those features behave under retries and concurrent requests: chip updates use transactions and row locks, and moderation actions protect occupied tables. The rewarded-ad work also includes uploads, claim limits, and analytics. It is a team project using virtual chips.",
+      relatedQuestions: ["What backend projects has he built?", "Show me his best projects", "Tell me about Bucket"],
+      actions: [
+        { label: "View RIVR", href: "https://texas-holdem-482.onrender.com/register" },
+        { label: "GitHub", href: "https://github.com/chrissaia/Texas-Holdem-482" }
       ]
     },
     {
